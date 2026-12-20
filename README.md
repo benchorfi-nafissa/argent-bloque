@@ -36,7 +36,7 @@ Ces garanties se vérifient par des règles ESLint, une politique de sécurité 
 
 ## Démarrer
 
-Prérequis : Node.js version `14` (celle du fichier `.nvmrc`) et npm.
+Prérequis : Node.js version `24` (celle du fichier `.nvmrc`) et npm.
 
 ```bash
 git clone https://github.com/benchorfi-nafissa/argent-bloque.git
