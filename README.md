@@ -1,75 +1,86 @@
-# React + TypeScript + Vite
+# Argent bloqué
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> Combien d’argent vos livreurs vous doivent-ils encore ? Réponse en moins de 2 minutes, dans le navigateur, sans compte et sans envoyer le moindre fichier.
 
-Currently, two official plugins are available:
+**Statut :** 🚧 v0 en cours de développement · **Démo :** bientôt en ligne (ticket T15) · [Avancement](#avancement)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Argent bloqué** est une application web pour les vendeurs en ligne payés à la livraison (COD, *cash on delivery*). Elle lit les exports de leurs sociétés de livraison **dans le navigateur** et affiche l’argent encore bloqué chez les livreurs, les reversements en retard ou incomplets, et le coût des retours. **Rien n’est envoyé, rien n’est conservé.**
 
-## React Compiler
+> 🇬🇧 **In short:** Argent bloqué shows cash-on-delivery sellers in Algeria, in under two minutes, how much money their couriers still owe them. It runs entirely in the browser (React, Vite, TypeScript): no account, no server, and no data ever leaves the device.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Le problème
 
-## Expanding the ESLint configuration
+Un vendeur indépendant (Facebook, Instagram, TikTok, WhatsApp) expédie 30 à 300 colis par mois avec au moins deux sociétés de livraison. Chacune encaisse le paiement du client à la livraison, puis le reverse au vendeur (le *reversement*), avec un délai variable et parfois un montant inférieur à celui attendu. Résultat : le vendeur ne sait pas précisément combien d’argent est bloqué, ni quels colis relancer. Aujourd’hui, ce suivi se fait à la main, dans un tableur.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Ce que fait l’application (v0)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Import** d’un ou plusieurs exports de livreurs : fichier CSV (dépôt ou sélection) ou tableau copié-collé.
+- **Association des colonnes et des statuts**, devinée automatiquement puis confirmée en un clic.
+- **Fusion** de plusieurs fichiers (un par livreur), avec dédoublonnage.
+- **Résumé** global et par livreur, avec la liste des colis (filtres et recherche).
+- **Réglages** : délai normal de reversement, frais déduits ou non, frais de retour, tolérance d’écart.
+- **Rapport partageable** : impression / PDF et texte copiable pour WhatsApp.
+- **Mode démo** avec des données fictives.
+- **Mobile d’abord** : pensé pour les téléphones Android, utilisable dès 360 px de large, en français.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Périmètre complet, règles de calcul (R1 à R10) et ce qui est hors v0 : voir la [spécification](docs/SPEC.md) (la section 7 fait foi pour les calculs).
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Confidentialité : rien ne sort, rien ne reste
 
+- **100 % côté navigateur :** aucune requête réseau applicative après le chargement de la page.
+- **Aucune donnée de colis conservée :** tout vit en mémoire et disparaît à la fermeture de l’onglet. Seuls les réglages et les noms de colonnes des profils d’association peuvent aller dans `localStorage`.
+- **Pas de compte, de cookie, d’analytics ni de CDN.**
+- **Les colonnes personnelles** (nom, téléphone, adresse) ne sont jamais proposées à l’association, ni affichées dans le résumé ou le rapport.
+
+Ces garanties se vérifient par des règles ESLint, une politique de sécurité du navigateur et des tests automatiques (ticket T13).
+
+## Démarrer
+
+Prérequis : Node.js version `24` (celle du fichier `.nvmrc`) et npm.
+
+```bash
+git clone https://github.com/benchorfi-nafissa/argent-bloque.git
+cd argent-bloque
+npm ci && npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+L’application est servie à l’adresse affichée dans le terminal.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Build de production dans `dist/` |
+| `npm run preview` | Sert le build de production |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Vérification TypeScript (mode strict) |
+| `npm test` | Tests Vitest |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Les fichiers de `test-data/` sont **fictifs** (avec leurs résultats attendus). Ne jamais committer de vrais exports de livreurs.
 
-```
+## Documentation
+
+| Document | Contenu |
+|---|---|
+| [`docs/SPEC.md`](docs/SPEC.md) | Objectif, périmètre, contraintes, règles de calcul, critères de succès |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Principes, décisions, structure des dossiers, contrats de types, tests, conventions |
+| [`docs/PLANNING.md`](docs/PLANNING.md) | Calendrier de la v0 et point de contrôle de la semaine 3 |
+| [`docs/REVIEW.md`](docs/REVIEW.md) | Processus de revue et définition de « terminé » |
+| [`docs/tickets/`](docs/tickets/00-INDEX.md) | Tickets T01 à T20 |
+
+## Conventions de travail
+
+Une branche et une pull request par ticket, commits courts (`feat:`, `fix:`, `test:`, `docs:`, `chore:`). Détails dans [`docs/REVIEW.md`](docs/REVIEW.md) et dans la section 10 de [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## Avancement
+
+Jalons de la v0 (20 → 31 décembre 2026). Calendrier détaillé : [`docs/PLANNING.md`](docs/PLANNING.md).
+
+- [ ] **Jour 1 (20/12)** — dépôt créé, CI verte, tests de parsing verts
+- [ ] **M1 (21/12)** — tests du moteur de calcul verts
+- [ ] **M2 (23/12)** — dépôt des fichiers `01`, `02`, `03` : aperçu et colonnes devinées
+- [ ] **M3 (27/12)** — import complet et réglages
+- [ ] **M4 (28/12)** — « 21 550 DA bloqués » avec les trois fichiers fusionnés
+- [ ] **M5 (29/12)** — rapport PDF et texte WhatsApp
+- [ ] **M6 (30/12)** — v0 en ligne et mode démo
+- [ ] **Gel de la v0 (31/12)** — tag `v0.1.0`
+- [ ] **Point de contrôle (07/01/2027)** — bilan de la bêta avec de vrais vendeurs
