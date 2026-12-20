@@ -1,7 +1,5 @@
 import fr from './i18n/fr'
 
-const unusedVariable = 'test'
-
 function App() {
   return (
     <main>
