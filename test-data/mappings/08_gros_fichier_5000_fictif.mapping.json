@@ -1,0 +1,36 @@
+{
+  "fixture": "08_gros_fichier_5000_fictif.csv",
+  "courier": "Autre",
+  "headerRow": 1,
+  "columns": {
+    "trackingId": "suivi",
+    "status": "statut",
+    "codAmount": "montant",
+    "deliveryFee": "frais",
+    "deliveredAt": "date_livraison",
+    "payoutDate": "date_paiement",
+    "payoutAmount": "montant_recu"
+  },
+  "statuses": {
+    "livré": "delivered",
+    "retourné": "returned",
+    "en cours": "in_progress"
+  },
+  "expected": {
+    "sourceKind": "csv",
+    "delimiter": ",",
+    "encoding": "utf-8",
+    "bom": false,
+    "headerRow": 1,
+    "headers": [
+      "suivi",
+      "statut",
+      "montant",
+      "frais",
+      "date_livraison",
+      "date_paiement",
+      "montant_recu"
+    ],
+    "rowCount": 5000
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "courier": "Autre",
+  "parcels": [
+    {
+      "courier": "Autre",
+      "trackingId": "PST-001",
+      "status": "delivered",
+      "codAmount": 6500,
+      "deliveryFee": 600,
+      "deliveredAt": "2026-11-24",
+      "payoutDate": "2026-12-02",
+      "payoutAmount": 5900
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "PST-002",
+      "status": "delivered",
+      "codAmount": 3500,
+      "deliveryFee": 600,
+      "deliveredAt": "2026-11-25",
+      "payoutDate": null,
+      "payoutAmount": null
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "PST-003",
+      "status": "returned",
+      "codAmount": 4800,
+      "deliveryFee": 700,
+      "deliveredAt": null,
+      "payoutDate": null,
+      "payoutAmount": null
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "PST-004",
+      "status": "in_progress",
+      "codAmount": 5200,
+      "deliveryFee": 600,
+      "deliveredAt": null,
+      "payoutDate": null,
+      "payoutAmount": null
+    }
+  ],
+  "issues": [],
+  "ignoredCount": 0
+}

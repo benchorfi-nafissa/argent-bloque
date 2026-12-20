@@ -1,0 +1,48 @@
+{
+  "today": "2026-12-15",
+  "settings": {
+    "normalDelayDays": 7,
+    "feesDeducted": true,
+    "returnFeePct": 100,
+    "toleranceDa": 0
+  },
+  "global": {
+    "delivered": 3487,
+    "returned": 788,
+    "inProgress": 725,
+    "expectedTotal": 21210300,
+    "receivedTotal": 13977550,
+    "blockedTotal": 7202550,
+    "blockedCount": 1180,
+    "lateTotal": 4956350,
+    "lateCount": 809,
+    "waitingCount": 371,
+    "unknownDateCount": 0,
+    "shortPaidTotal": -30200,
+    "shortPaidCount": 107,
+    "returnRate": 0.184327,
+    "returnCostTotal": 510550,
+    "avgPayoutDelayDays": 7.3
+  },
+  "byCourier": {
+    "Autre": {
+      "delivered": 3487,
+      "returned": 788,
+      "inProgress": 725,
+      "expectedTotal": 21210300,
+      "receivedTotal": 13977550,
+      "blockedTotal": 7202550,
+      "blockedCount": 1180,
+      "lateTotal": 4956350,
+      "lateCount": 809,
+      "waitingCount": 371,
+      "unknownDateCount": 0,
+      "shortPaidTotal": -30200,
+      "shortPaidCount": 107,
+      "returnRate": 0.184327,
+      "returnCostTotal": 510550,
+      "avgPayoutDelayDays": 7.3
+    }
+  },
+  "anomalies": {}
+}

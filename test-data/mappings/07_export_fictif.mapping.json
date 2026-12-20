@@ -1,0 +1,37 @@
+{
+  "fixture": "07_export_fictif.xlsx",
+  "courier": "ZR Express",
+  "headerRow": 3,
+  "columns": {
+    "trackingId": "Tracking",
+    "status": "Status",
+    "codAmount": "COD",
+    "deliveryFee": "Delivery fee",
+    "deliveredAt": "Delivered on",
+    "payoutDate": "Paid on",
+    "payoutAmount": "Paid amount"
+  },
+  "statuses": {
+    "delivered": "delivered",
+    "returned": "returned",
+    "in transit": "in_progress"
+  },
+  "expected": {
+    "sourceKind": "xlsx",
+    "delimiter": null,
+    "encoding": null,
+    "bom": false,
+    "headerRow": 3,
+    "headers": [
+      "Tracking",
+      "Customer",
+      "COD",
+      "Delivery fee",
+      "Status",
+      "Delivered on",
+      "Paid on",
+      "Paid amount"
+    ],
+    "rowCount": 4
+  }
+}

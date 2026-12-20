@@ -1,0 +1,39 @@
+{
+  "fixture": "01_yalidine_fictif.csv",
+  "courier": "Yalidine",
+  "headerRow": 1,
+  "columns": {
+    "trackingId": "tracking",
+    "status": "statut",
+    "codAmount": "montant",
+    "deliveryFee": "frais_livraison",
+    "deliveredAt": "date_livraison",
+    "payoutDate": "date_paiement_vendeur",
+    "payoutAmount": "montant_verse"
+  },
+  "statuses": {
+    "livré": "delivered",
+    "retourné au vendeur": "returned"
+  },
+  "expected": {
+    "sourceKind": "csv",
+    "delimiter": ",",
+    "encoding": "utf-8",
+    "bom": false,
+    "headerRow": 1,
+    "headers": [
+      "tracking",
+      "date_creation",
+      "client",
+      "telephone",
+      "wilaya",
+      "montant",
+      "frais_livraison",
+      "statut",
+      "date_livraison",
+      "date_paiement_vendeur",
+      "montant_verse"
+    ],
+    "rowCount": 5
+  }
+}

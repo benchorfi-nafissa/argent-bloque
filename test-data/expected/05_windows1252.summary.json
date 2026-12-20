@@ -1,0 +1,86 @@
+{
+  "today": "2026-12-15",
+  "settings": {
+    "normalDelayDays": 7,
+    "feesDeducted": true,
+    "returnFeePct": 100,
+    "toleranceDa": 0
+  },
+  "global": {
+    "delivered": 2,
+    "returned": 1,
+    "inProgress": 0,
+    "expectedTotal": 5700,
+    "receivedTotal": 3500,
+    "blockedTotal": 2200,
+    "blockedCount": 1,
+    "lateTotal": 0,
+    "lateCount": 0,
+    "waitingCount": 1,
+    "unknownDateCount": 0,
+    "shortPaidTotal": 0,
+    "shortPaidCount": 0,
+    "returnRate": 0.333333,
+    "returnCostTotal": 400,
+    "avgPayoutDelayDays": 3.0
+  },
+  "byCourier": {
+    "Autre": {
+      "delivered": 2,
+      "returned": 1,
+      "inProgress": 0,
+      "expectedTotal": 5700,
+      "receivedTotal": 3500,
+      "blockedTotal": 2200,
+      "blockedCount": 1,
+      "lateTotal": 0,
+      "lateCount": 0,
+      "waitingCount": 1,
+      "unknownDateCount": 0,
+      "shortPaidTotal": 0,
+      "shortPaidCount": 0,
+      "returnRate": 0.333333,
+      "returnCostTotal": 400,
+      "avgPayoutDelayDays": 3.0
+    }
+  },
+  "anomalies": {},
+  "parcels": [
+    {
+      "courier": "Autre",
+      "trackingId": "WIN-001",
+      "status": "delivered",
+      "expectedAmount": 3500,
+      "payoutState": "received",
+      "daysWaiting": null,
+      "payoutDelayDays": 3,
+      "gap": 0,
+      "returnCost": 0,
+      "anomalies": []
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "WIN-002",
+      "status": "returned",
+      "expectedAmount": 0,
+      "payoutState": "not_applicable",
+      "daysWaiting": null,
+      "payoutDelayDays": null,
+      "gap": null,
+      "returnCost": 400,
+      "anomalies": []
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "WIN-003",
+      "status": "delivered",
+      "expectedAmount": 2200,
+      "payoutState": "waiting",
+      "daysWaiting": 5,
+      "payoutDelayDays": null,
+      "gap": null,
+      "returnCost": 0,
+      "anomalies": []
+    }
+  ]
+}

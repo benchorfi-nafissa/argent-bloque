@@ -1,0 +1,37 @@
+{
+  "courier": "Maystro",
+  "parcels": [
+    {
+      "courier": "Maystro",
+      "trackingId": "MAY-0001",
+      "status": "delivered",
+      "codAmount": 3500,
+      "deliveryFee": 550,
+      "deliveredAt": "2026-11-28",
+      "payoutDate": "2026-12-04",
+      "payoutAmount": 2950
+    },
+    {
+      "courier": "Maystro",
+      "trackingId": "MAY-0002",
+      "status": "delivered",
+      "codAmount": 4800,
+      "deliveryFee": 550,
+      "deliveredAt": "2026-12-01",
+      "payoutDate": null,
+      "payoutAmount": null
+    },
+    {
+      "courier": "Maystro",
+      "trackingId": "MAY-0003",
+      "status": "delivered",
+      "codAmount": 6500,
+      "deliveryFee": 550,
+      "deliveredAt": "2026-12-11",
+      "payoutDate": null,
+      "payoutAmount": null
+    }
+  ],
+  "issues": [],
+  "ignoredCount": 1
+}

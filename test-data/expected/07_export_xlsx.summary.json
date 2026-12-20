@@ -1,0 +1,98 @@
+{
+  "today": "2026-12-15",
+  "settings": {
+    "normalDelayDays": 7,
+    "feesDeducted": true,
+    "returnFeePct": 100,
+    "toleranceDa": 0
+  },
+  "global": {
+    "delivered": 2,
+    "returned": 1,
+    "inProgress": 1,
+    "expectedTotal": 10400,
+    "receivedTotal": 5400,
+    "blockedTotal": 4550,
+    "blockedCount": 1,
+    "lateTotal": 4550,
+    "lateCount": 1,
+    "waitingCount": 0,
+    "unknownDateCount": 0,
+    "shortPaidTotal": -450,
+    "shortPaidCount": 1,
+    "returnRate": 0.333333,
+    "returnCostTotal": 650,
+    "avgPayoutDelayDays": 10.0
+  },
+  "byCourier": {
+    "ZR Express": {
+      "delivered": 2,
+      "returned": 1,
+      "inProgress": 1,
+      "expectedTotal": 10400,
+      "receivedTotal": 5400,
+      "blockedTotal": 4550,
+      "blockedCount": 1,
+      "lateTotal": 4550,
+      "lateCount": 1,
+      "waitingCount": 0,
+      "unknownDateCount": 0,
+      "shortPaidTotal": -450,
+      "shortPaidCount": 1,
+      "returnRate": 0.333333,
+      "returnCostTotal": 650,
+      "avgPayoutDelayDays": 10.0
+    }
+  },
+  "anomalies": {},
+  "parcels": [
+    {
+      "courier": "ZR Express",
+      "trackingId": "ZR-0001",
+      "status": "delivered",
+      "expectedAmount": 5850,
+      "payoutState": "short_paid",
+      "daysWaiting": null,
+      "payoutDelayDays": 10,
+      "gap": -450,
+      "returnCost": 0,
+      "anomalies": []
+    },
+    {
+      "courier": "ZR Express",
+      "trackingId": "ZR-0002",
+      "status": "delivered",
+      "expectedAmount": 4550,
+      "payoutState": "late",
+      "daysWaiting": 18,
+      "payoutDelayDays": null,
+      "gap": null,
+      "returnCost": 0,
+      "anomalies": []
+    },
+    {
+      "courier": "ZR Express",
+      "trackingId": "ZR-0003",
+      "status": "returned",
+      "expectedAmount": 0,
+      "payoutState": "not_applicable",
+      "daysWaiting": null,
+      "payoutDelayDays": null,
+      "gap": null,
+      "returnCost": 650,
+      "anomalies": []
+    },
+    {
+      "courier": "ZR Express",
+      "trackingId": "ZR-0004",
+      "status": "in_progress",
+      "expectedAmount": 0,
+      "payoutState": "not_applicable",
+      "daysWaiting": null,
+      "payoutDelayDays": null,
+      "gap": null,
+      "returnCost": 0,
+      "anomalies": []
+    }
+  ]
+}

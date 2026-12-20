@@ -1,0 +1,37 @@
+{
+  "courier": "Autre",
+  "parcels": [
+    {
+      "courier": "Autre",
+      "trackingId": "WIN-001",
+      "status": "delivered",
+      "codAmount": 4000,
+      "deliveryFee": 500,
+      "deliveredAt": "2026-12-01",
+      "payoutDate": "2026-12-04",
+      "payoutAmount": 3500
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "WIN-002",
+      "status": "returned",
+      "codAmount": 3000,
+      "deliveryFee": 400,
+      "deliveredAt": null,
+      "payoutDate": null,
+      "payoutAmount": null
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "WIN-003",
+      "status": "delivered",
+      "codAmount": 2500,
+      "deliveryFee": 300,
+      "deliveredAt": "2026-12-10",
+      "payoutDate": null,
+      "payoutAmount": null
+    }
+  ],
+  "issues": [],
+  "ignoredCount": 0
+}

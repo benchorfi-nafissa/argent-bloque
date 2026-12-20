@@ -1,0 +1,141 @@
+{
+  "courier": "Autre",
+  "parcels": [
+    {
+      "courier": "Autre",
+      "trackingId": "EDG-001",
+      "status": "delivered",
+      "codAmount": 5000,
+      "deliveryFee": 500,
+      "deliveredAt": "2026-12-01",
+      "payoutDate": "2026-12-05",
+      "payoutAmount": 4500
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "EDG-002",
+      "status": "delivered",
+      "codAmount": 5000,
+      "deliveryFee": 500,
+      "deliveredAt": "2026-12-01",
+      "payoutDate": "2026-12-05",
+      "payoutAmount": 4499
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "EDG-003",
+      "status": "delivered",
+      "codAmount": 3000,
+      "deliveryFee": 400,
+      "deliveredAt": "2026-12-08",
+      "payoutDate": null,
+      "payoutAmount": null
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "EDG-004",
+      "status": "delivered",
+      "codAmount": 3000,
+      "deliveryFee": 400,
+      "deliveredAt": "2026-12-07",
+      "payoutDate": null,
+      "payoutAmount": null
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "EDG-005",
+      "status": "delivered",
+      "codAmount": 2000,
+      "deliveryFee": 300,
+      "deliveredAt": null,
+      "payoutDate": null,
+      "payoutAmount": null
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "EDG-006",
+      "status": "delivered",
+      "codAmount": 2500,
+      "deliveryFee": 300,
+      "deliveredAt": "2026-12-10",
+      "payoutDate": "2026-12-09",
+      "payoutAmount": 2200
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "EDG-007",
+      "status": "delivered",
+      "codAmount": 4000,
+      "deliveryFee": 500,
+      "deliveredAt": "2026-12-20",
+      "payoutDate": null,
+      "payoutAmount": null
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "EDG-008",
+      "status": "returned",
+      "codAmount": 3500,
+      "deliveryFee": 450,
+      "deliveredAt": null,
+      "payoutDate": null,
+      "payoutAmount": null
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "EDG-009",
+      "status": "delivered",
+      "codAmount": null,
+      "deliveryFee": 400,
+      "deliveredAt": "2026-12-02",
+      "payoutDate": null,
+      "payoutAmount": null
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "EDG-010",
+      "status": "delivered",
+      "codAmount": 3000,
+      "deliveryFee": 400,
+      "deliveredAt": "2026-12-03",
+      "payoutDate": "2026-12-10",
+      "payoutAmount": null
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "EDG-015",
+      "status": "delivered",
+      "codAmount": 1500,
+      "deliveryFee": 200,
+      "deliveredAt": "2026-12-02",
+      "payoutDate": null,
+      "payoutAmount": null
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "EDG-016",
+      "status": "delivered",
+      "codAmount": null,
+      "deliveryFee": 200,
+      "deliveredAt": "2026-12-01",
+      "payoutDate": null,
+      "payoutAmount": null
+    }
+  ],
+  "issues": [
+    {
+      "code": "DUPLICATE",
+      "rowNumber": 11
+    },
+    {
+      "code": "MISSING_TRACKING",
+      "rowNumber": 12
+    },
+    {
+      "code": "UNPARSEABLE_VALUE",
+      "rowNumber": 15,
+      "field": "codAmount"
+    }
+  ],
+  "ignoredCount": 1
+}

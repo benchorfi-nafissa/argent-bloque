@@ -1,0 +1,173 @@
+{
+  "tolerance1": {
+    "settings": {
+      "normalDelayDays": 7,
+      "feesDeducted": true,
+      "returnFeePct": 100,
+      "toleranceDa": 1
+    },
+    "today": "2026-12-15",
+    "global": {
+      "delivered": 11,
+      "returned": 1,
+      "inProgress": 0,
+      "expectedTotal": 25500,
+      "receivedTotal": 11199,
+      "blockedTotal": 11700,
+      "blockedCount": 7,
+      "lateTotal": 3900,
+      "lateCount": 4,
+      "waitingCount": 2,
+      "unknownDateCount": 1,
+      "shortPaidTotal": 0,
+      "shortPaidCount": 0,
+      "returnRate": 0.083333,
+      "returnCostTotal": 450,
+      "avgPayoutDelayDays": 5.0
+    },
+    "byCourier": {
+      "Autre": {
+        "delivered": 11,
+        "returned": 1,
+        "inProgress": 0,
+        "expectedTotal": 25500,
+        "receivedTotal": 11199,
+        "blockedTotal": 11700,
+        "blockedCount": 7,
+        "lateTotal": 3900,
+        "lateCount": 4,
+        "waitingCount": 2,
+        "unknownDateCount": 1,
+        "shortPaidTotal": 0,
+        "shortPaidCount": 0,
+        "returnRate": 0.083333,
+        "returnCostTotal": 450,
+        "avgPayoutDelayDays": 5.0
+      }
+    },
+    "anomalies": {
+      "DUPLICATE": 1,
+      "FUTURE_DATE": 1,
+      "MISSING_COD": 2,
+      "MISSING_DELIVERY_DATE": 1,
+      "MISSING_PAYOUT_AMOUNT": 1,
+      "MISSING_TRACKING": 1,
+      "PAYOUT_BEFORE_DELIVERY": 1,
+      "UNPARSEABLE_VALUE": 1
+    }
+  },
+  "feesNotDeducted": {
+    "settings": {
+      "normalDelayDays": 7,
+      "feesDeducted": false,
+      "returnFeePct": 100,
+      "toleranceDa": 0
+    },
+    "today": "2026-12-15",
+    "global": {
+      "delivered": 11,
+      "returned": 1,
+      "inProgress": 0,
+      "expectedTotal": 29000,
+      "receivedTotal": 11199,
+      "blockedTotal": 13500,
+      "blockedCount": 7,
+      "lateTotal": 4500,
+      "lateCount": 4,
+      "waitingCount": 2,
+      "unknownDateCount": 1,
+      "shortPaidTotal": -1301,
+      "shortPaidCount": 3,
+      "returnRate": 0.083333,
+      "returnCostTotal": 450,
+      "avgPayoutDelayDays": 5.0
+    },
+    "byCourier": {
+      "Autre": {
+        "delivered": 11,
+        "returned": 1,
+        "inProgress": 0,
+        "expectedTotal": 29000,
+        "receivedTotal": 11199,
+        "blockedTotal": 13500,
+        "blockedCount": 7,
+        "lateTotal": 4500,
+        "lateCount": 4,
+        "waitingCount": 2,
+        "unknownDateCount": 1,
+        "shortPaidTotal": -1301,
+        "shortPaidCount": 3,
+        "returnRate": 0.083333,
+        "returnCostTotal": 450,
+        "avgPayoutDelayDays": 5.0
+      }
+    },
+    "anomalies": {
+      "DUPLICATE": 1,
+      "FUTURE_DATE": 1,
+      "MISSING_COD": 2,
+      "MISSING_DELIVERY_DATE": 1,
+      "MISSING_PAYOUT_AMOUNT": 1,
+      "MISSING_TRACKING": 1,
+      "PAYOUT_BEFORE_DELIVERY": 1,
+      "UNPARSEABLE_VALUE": 1
+    }
+  },
+  "delay14": {
+    "settings": {
+      "normalDelayDays": 14,
+      "feesDeducted": true,
+      "returnFeePct": 100,
+      "toleranceDa": 0
+    },
+    "today": "2026-12-15",
+    "global": {
+      "delivered": 11,
+      "returned": 1,
+      "inProgress": 0,
+      "expectedTotal": 25500,
+      "receivedTotal": 11199,
+      "blockedTotal": 11700,
+      "blockedCount": 7,
+      "lateTotal": 0,
+      "lateCount": 0,
+      "waitingCount": 6,
+      "unknownDateCount": 1,
+      "shortPaidTotal": -1,
+      "shortPaidCount": 1,
+      "returnRate": 0.083333,
+      "returnCostTotal": 450,
+      "avgPayoutDelayDays": 5.0
+    },
+    "byCourier": {
+      "Autre": {
+        "delivered": 11,
+        "returned": 1,
+        "inProgress": 0,
+        "expectedTotal": 25500,
+        "receivedTotal": 11199,
+        "blockedTotal": 11700,
+        "blockedCount": 7,
+        "lateTotal": 0,
+        "lateCount": 0,
+        "waitingCount": 6,
+        "unknownDateCount": 1,
+        "shortPaidTotal": -1,
+        "shortPaidCount": 1,
+        "returnRate": 0.083333,
+        "returnCostTotal": 450,
+        "avgPayoutDelayDays": 5.0
+      }
+    },
+    "anomalies": {
+      "DUPLICATE": 1,
+      "FUTURE_DATE": 1,
+      "MISSING_COD": 2,
+      "MISSING_DELIVERY_DATE": 1,
+      "MISSING_PAYOUT_AMOUNT": 1,
+      "MISSING_TRACKING": 1,
+      "PAYOUT_BEFORE_DELIVERY": 1,
+      "UNPARSEABLE_VALUE": 1
+    }
+  }
+}

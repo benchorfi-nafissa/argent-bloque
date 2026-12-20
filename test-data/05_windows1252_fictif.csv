@@ -1,0 +1,4 @@
+suivi;statut;montant;frais;livraison;paiement;recu
+WIN-001;Livré;4000;500;2026-12-01;2026-12-04;3500
+WIN-002;Retourné;3000;400;;;
+WIN-003;Livré à domicile;2500;300;2026-12-10;;

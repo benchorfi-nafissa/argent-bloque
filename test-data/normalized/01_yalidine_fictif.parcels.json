@@ -1,0 +1,57 @@
+{
+  "courier": "Yalidine",
+  "parcels": [
+    {
+      "courier": "Yalidine",
+      "trackingId": "YAL-0001",
+      "status": "delivered",
+      "codAmount": 6500,
+      "deliveryFee": 600,
+      "deliveredAt": "2026-11-24",
+      "payoutDate": "2026-12-02",
+      "payoutAmount": 5900
+    },
+    {
+      "courier": "Yalidine",
+      "trackingId": "YAL-0002",
+      "status": "delivered",
+      "codAmount": 3500,
+      "deliveryFee": 600,
+      "deliveredAt": "2026-11-25",
+      "payoutDate": "2026-12-02",
+      "payoutAmount": 2900
+    },
+    {
+      "courier": "Yalidine",
+      "trackingId": "YAL-0003",
+      "status": "returned",
+      "codAmount": 4800,
+      "deliveryFee": 700,
+      "deliveredAt": null,
+      "payoutDate": null,
+      "payoutAmount": null
+    },
+    {
+      "courier": "Yalidine",
+      "trackingId": "YAL-0004",
+      "status": "delivered",
+      "codAmount": 5200,
+      "deliveryFee": 600,
+      "deliveredAt": "2026-12-03",
+      "payoutDate": null,
+      "payoutAmount": null
+    },
+    {
+      "courier": "Yalidine",
+      "trackingId": "YAL-0005",
+      "status": "delivered",
+      "codAmount": 2800,
+      "deliveryFee": 600,
+      "deliveredAt": "2026-12-07",
+      "payoutDate": null,
+      "payoutAmount": null
+    }
+  ],
+  "issues": [],
+  "ignoredCount": 0
+}

@@ -1,0 +1,36 @@
+{
+  "fixture": "06_collage_fictif.txt",
+  "courier": "Autre",
+  "headerRow": 1,
+  "columns": {
+    "trackingId": "N° suivi",
+    "status": "Statut",
+    "codAmount": "Montant",
+    "deliveryFee": "Frais",
+    "deliveredAt": "Livré le",
+    "payoutDate": "Payé le",
+    "payoutAmount": "Montant versé"
+  },
+  "statuses": {
+    "livré": "delivered",
+    "retourné": "returned",
+    "en cours": "in_progress"
+  },
+  "expected": {
+    "sourceKind": "paste",
+    "delimiter": "\t",
+    "encoding": "utf-8",
+    "bom": false,
+    "headerRow": 1,
+    "headers": [
+      "N° suivi",
+      "Montant",
+      "Frais",
+      "Statut",
+      "Livré le",
+      "Payé le",
+      "Montant versé"
+    ],
+    "rowCount": 4
+  }
+}

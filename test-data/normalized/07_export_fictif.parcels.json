@@ -1,0 +1,47 @@
+{
+  "courier": "ZR Express",
+  "parcels": [
+    {
+      "courier": "ZR Express",
+      "trackingId": "ZR-0001",
+      "status": "delivered",
+      "codAmount": 6500,
+      "deliveryFee": 650,
+      "deliveredAt": "2026-11-26",
+      "payoutDate": "2026-12-06",
+      "payoutAmount": 5400
+    },
+    {
+      "courier": "ZR Express",
+      "trackingId": "ZR-0002",
+      "status": "delivered",
+      "codAmount": 5200,
+      "deliveryFee": 650,
+      "deliveredAt": "2026-11-27",
+      "payoutDate": null,
+      "payoutAmount": null
+    },
+    {
+      "courier": "ZR Express",
+      "trackingId": "ZR-0003",
+      "status": "returned",
+      "codAmount": 2800,
+      "deliveryFee": 650,
+      "deliveredAt": null,
+      "payoutDate": null,
+      "payoutAmount": null
+    },
+    {
+      "courier": "ZR Express",
+      "trackingId": "ZR-0004",
+      "status": "in_progress",
+      "codAmount": 3500,
+      "deliveryFee": 650,
+      "deliveredAt": null,
+      "payoutDate": null,
+      "payoutAmount": null
+    }
+  ],
+  "issues": [],
+  "ignoredCount": 0
+}

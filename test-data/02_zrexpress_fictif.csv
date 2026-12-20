@@ -1,0 +1,5 @@
+Tracking;Created;Customer;Phone;Wilaya;COD;Delivery fee;Status;Delivered on;Paid on;Paid amount
+ZR-0001;22/11/2026;Client Test 06;0000000006;Alger;6500,00;650,00;Delivered;26/11/2026;06/12/2026;5400,00
+ZR-0002;22/11/2026;Client Test 07;0000000007;Tizi Ouzou;5200,00;650,00;Delivered;27/11/2026;;
+ZR-0003;23/11/2026;Client Test 08;0000000008;Annaba;2800,00;650,00;Returned;;;
+ZR-0004;08/12/2026;Client Test 09;0000000009;Oran;3500,00;650,00;In transit;;;

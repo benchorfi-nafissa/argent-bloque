@@ -1,0 +1,6 @@
+tracking,date_creation,client,telephone,wilaya,montant,frais_livraison,statut,date_livraison,date_paiement_vendeur,montant_verse
+YAL-0001,2026-11-20,Client Test 01,0000000001,Alger,6500,600,Livré,2026-11-24,2026-12-02,5900
+YAL-0002,2026-11-20,Client Test 02,0000000002,Oran,3500,600,Livré,2026-11-25,2026-12-02,2900
+YAL-0003,2026-11-21,Client Test 03,0000000003,Blida,4800,700,Retourné au vendeur,,,
+YAL-0004,2026-11-28,Client Test 04,0000000004,Alger,5200,600,Livré,2026-12-03,,
+YAL-0005,2026-12-01,Client Test 05,0000000005,Sétif,2800,600,Livré,2026-12-07,,

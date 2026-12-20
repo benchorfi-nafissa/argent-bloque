@@ -1,0 +1,98 @@
+{
+  "today": "2026-12-15",
+  "settings": {
+    "normalDelayDays": 7,
+    "feesDeducted": true,
+    "returnFeePct": 100,
+    "toleranceDa": 0
+  },
+  "global": {
+    "delivered": 2,
+    "returned": 1,
+    "inProgress": 1,
+    "expectedTotal": 8800,
+    "receivedTotal": 5900,
+    "blockedTotal": 2900,
+    "blockedCount": 1,
+    "lateTotal": 2900,
+    "lateCount": 1,
+    "waitingCount": 0,
+    "unknownDateCount": 0,
+    "shortPaidTotal": 0,
+    "shortPaidCount": 0,
+    "returnRate": 0.333333,
+    "returnCostTotal": 700,
+    "avgPayoutDelayDays": 8.0
+  },
+  "byCourier": {
+    "Autre": {
+      "delivered": 2,
+      "returned": 1,
+      "inProgress": 1,
+      "expectedTotal": 8800,
+      "receivedTotal": 5900,
+      "blockedTotal": 2900,
+      "blockedCount": 1,
+      "lateTotal": 2900,
+      "lateCount": 1,
+      "waitingCount": 0,
+      "unknownDateCount": 0,
+      "shortPaidTotal": 0,
+      "shortPaidCount": 0,
+      "returnRate": 0.333333,
+      "returnCostTotal": 700,
+      "avgPayoutDelayDays": 8.0
+    }
+  },
+  "anomalies": {},
+  "parcels": [
+    {
+      "courier": "Autre",
+      "trackingId": "PST-001",
+      "status": "delivered",
+      "expectedAmount": 5900,
+      "payoutState": "received",
+      "daysWaiting": null,
+      "payoutDelayDays": 8,
+      "gap": 0,
+      "returnCost": 0,
+      "anomalies": []
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "PST-002",
+      "status": "delivered",
+      "expectedAmount": 2900,
+      "payoutState": "late",
+      "daysWaiting": 20,
+      "payoutDelayDays": null,
+      "gap": null,
+      "returnCost": 0,
+      "anomalies": []
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "PST-003",
+      "status": "returned",
+      "expectedAmount": 0,
+      "payoutState": "not_applicable",
+      "daysWaiting": null,
+      "payoutDelayDays": null,
+      "gap": null,
+      "returnCost": 700,
+      "anomalies": []
+    },
+    {
+      "courier": "Autre",
+      "trackingId": "PST-004",
+      "status": "in_progress",
+      "expectedAmount": 0,
+      "payoutState": "not_applicable",
+      "daysWaiting": null,
+      "payoutDelayDays": null,
+      "gap": null,
+      "returnCost": 0,
+      "anomalies": []
+    }
+  ]
+}
