@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { AppProvider } from './app/AppContext';
 import { useAppState } from './app/useAppState';
+import { ColumnMappingScreen } from './features/columns/ColumnMappingScreen';
 import { ImportScreen } from './features/import/ImportScreen';
 import fr from './i18n/fr';
 import { PrivacyBanner } from './ui/PrivacyBanner';
 
 function AppContent() {
   const { state } = useAppState();
-  const [step, setStep] = useState<'import' | 'columns'>('import');
+  const [step, setStep] = useState<'import' | 'columns' | 'statuses'>('import');
+  const activeDataset = state.datasets[state.datasets.length - 1];
 
   return (
     <>
@@ -19,14 +21,23 @@ function AppContent() {
           </h1>
         </header>
 
-        {step === 'import' ? (
+        {step === 'import' && (
           <ImportScreen onContinue={() => setStep('columns')} />
-        ) : (
+        )}
+
+        {step === 'columns' && activeDataset && (
+          <ColumnMappingScreen
+            dataset={activeDataset}
+            onBack={() => setStep('import')}
+            onContinue={() => setStep('statuses')}
+          />
+        )}
+
+        {step === 'statuses' && activeDataset && (
           <section style={{ padding: '20px 16px' }}>
-            <p>{fr.import.nextStepPlaceholder}</p>
+            <p>{fr.columns.nextStepPlaceholder}</p>
             <p>
-              {state.datasets[0]?.courier} — {state.datasets[0]?.sourceName} (
-              {state.datasets[0]?.raw?.rows.length ?? 0} lignes)
+              {activeDataset.courier} — {activeDataset.sourceName}
             </p>
           </section>
         )}
