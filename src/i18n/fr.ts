@@ -32,6 +32,27 @@ const fr = {
       readError: 'Impossible de lire ce fichier. Vérifie son format.',
     },
   },
+  columns: {
+    title: 'Associer les colonnes',
+    subtitle:
+      'Vérifie les colonnes devinées automatiquement ou choisis-les dans la liste.',
+    requiredTag: 'Obligatoire',
+    optionalTag: 'Optionnel',
+    noneOption: '-- Aucune --',
+    examplePrefix: 'Ex. :',
+    previewValuesLabel: 'Premières valeurs',
+    emptyPreview: 'Aucune valeur dans cette colonne',
+    parsedLabel: 'Lu :',
+    unparseableLabel: 'Illisible',
+    unparseableCount: (count: number) =>
+      `${count} valeur${count > 1 ? 's' : ''} illisible${count > 1 ? 's' : ''}`,
+    duplicateColumnWarning:
+      'Attention : une même colonne est associée à plusieurs champs.',
+    backButton: 'Retour',
+    continueButton: 'Continuer',
+    nextStepPlaceholder:
+      'Colonnes associées, prêt pour l’association des statuts (T08).',
+  },
 };
 
 export default fr;
