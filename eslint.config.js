@@ -19,4 +19,22 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    files: ['src/domain/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [{ name: 'react', message: 'Le domaine ne doit pas dépendre de React.' }],
+          patterns: [
+            '**/import/**',
+            '**/mapping/**',
+            '**/report/**',
+            '**/features/**',
+            '**/app/**',
+          ],
+        },
+      ],
+    },
+  },
 ]);

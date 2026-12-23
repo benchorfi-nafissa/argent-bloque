@@ -33,7 +33,7 @@ export function parseAmount(raw: unknown): number | undefined {
   value = value.replace(/^[-−+]/, '');
 
   // Retirer les unités monétaires
-  value = value.replace(/DA|DZD|ج\.د/gi, '');
+  value = value.replace(/DA|DZD|د\.ج|ج\.د/gi, '');
 
   // Retirer les espaces classiques et insécables
   value = value.replace(/[\s\u00A0\u202F]/g, '');
