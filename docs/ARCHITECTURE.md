@@ -15,7 +15,7 @@
 | ADR-001 | 100 % côté client, aucune requête réseau applicative | Argument produit (confiance), contrainte C1 | Serveur d’import |
 | ADR-002 | Aucune persistance des colis. `localStorage` seulement pour les réglages (T09) et les profils d’association (T17) | C2 : onglet fermé = données effacées | IndexedDB, compte |
 | ADR-003 | Dates en chaîne `AAAA-MM-JJ`, **jour d’abord** (`jj/mm`), sans fuseau ; horloge injectée (`today`) | Pas de décalage de fuseau, pas de résultat dépendant du navigateur | `Date`, dayjs |
-| ADR-004 | CSV : PapaParse. XLSX : à trancher en T16 (écris l’ADR) | PapaParse gère guillemets, séparateurs, gros fichiers | Parseur maison |
+| ADR-004 | CSV : PapaParse (`5.7.2`, licence MIT, 0 dépendance). XLSX : à trancher en T16 (écris l’ADR) | PapaParse gère guillemets, séparateurs, gros fichiers | Parseur maison |
 | ADR-005 | Marge et coût d’achat hors périmètre v0 | Absents des exports livreurs | Fichier produits (v1) |
 | ADR-006 | État : `useReducer` + Context | Besoin simple, zéro dépendance | Redux, Zustand |
 | ADR-007 | Pas de kit UI ; CSS Modules ; 360 px d’abord | Bundle léger, contrôle total | Tailwind (possible, sans CDN) |
