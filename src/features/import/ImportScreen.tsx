@@ -8,6 +8,7 @@ import {
   type RawTable,
 } from '../../import';
 import { CourierPicker } from './CourierPicker';
+import { DatasetList } from './DatasetList';
 import { DropZone } from './DropZone';
 import styles from './ImportScreen.module.css';
 import {
@@ -151,6 +152,8 @@ export function ImportScreen({ onContinue }: ImportScreenProps) {
         </h2>
         <p className={styles.subtitle}>{fr.import.subtitle}</p>
       </header>
+
+      <DatasetList />
 
       <DropZone onFileSelected={handleFileSelected} />
 

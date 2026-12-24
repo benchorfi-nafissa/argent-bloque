@@ -227,4 +227,47 @@ describe('T10 — SummaryScreen', () => {
       }),
     ).toBeTruthy();
   });
+
+  it('T11 — affiche les doublons ignorés, retire un dataset et permet Tout effacer avec confirmation dans la page', async () => {
+    window.history.replaceState({}, '', '/?today=2026-12-15');
+    const { container } = render(<App />);
+
+    await importViaUi(container, '01_yalidine_fictif.csv', 'Yalidine');
+    fireEvent.click(
+      screen.getByRole('button', { name: fr.summary.importAnotherButton }),
+    );
+    await importViaUi(container, '01_yalidine_fictif.csv', 'Yalidine');
+
+    expect(screen.getByText('5 doublons ignorés')).toBeTruthy();
+
+    const removeButtons = screen.getAllByRole('button', {
+      name: /Retirer Yalidine/,
+    });
+    expect(removeButtons).toHaveLength(2);
+    const secondRemove = removeButtons[1];
+    if (secondRemove) {
+      fireEvent.click(secondRemove);
+    }
+
+    expect(screen.queryByText('5 doublons ignorés')).toBeNull();
+
+    // Tout effacer avec confirmation dans la page
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: fr.summary.datasets.resetAllButton,
+      }),
+    );
+    expect(
+      screen.getByText(fr.summary.datasets.confirmResetPrompt),
+    ).toBeTruthy();
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: fr.summary.datasets.confirmResetYes,
+      }),
+    );
+
+    expect(
+      screen.getByRole('heading', { name: fr.summary.emptyTitle }),
+    ).toBeTruthy();
+  });
 });
