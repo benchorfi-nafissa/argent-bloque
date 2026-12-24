@@ -39,7 +39,11 @@ export type AppAction =
     }
   | { type: 'REMOVE_DATASET'; payload: { id: string } }
   | { type: 'SET_SETTINGS'; payload: Partial<Settings> }
-  | { type: 'RESET_ALL' };
+  | {
+      type: 'LOAD_DEMO';
+      payload: { datasets: Dataset[]; today: string };
+    }
+  | { type: 'RESET_ALL'; payload?: { today?: string } };
 
 export function createInitialAppState(
   today: string,
@@ -115,8 +119,18 @@ export function appReducer(state: AppState, action: AppAction): AppState {
         },
       };
     }
+    case 'LOAD_DEMO': {
+      return {
+        ...state,
+        today: action.payload.today,
+        datasets: action.payload.datasets,
+      };
+    }
     case 'RESET_ALL': {
-      return createInitialAppState(state.today, state.settings);
+      return createInitialAppState(
+        action.payload?.today ?? state.today,
+        state.settings,
+      );
     }
   }
 }

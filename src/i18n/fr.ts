@@ -310,6 +310,10 @@ const fr = {
       'L’application a rencontré un problème technique. Clique sur « Recommencer » pour réinitialiser la session.',
     restartButton: 'Recommencer',
   },
+  demo: {
+    tryButton: 'Essayer avec des données fictives',
+    banner: 'Données fictives',
+  },
 };
 
 export default fr;

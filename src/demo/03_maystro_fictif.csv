@@ -1,0 +1,8 @@
+﻿Rapport vendeur (fictif)
+Période : 2026-11-01 au 2026-12-15
+
+Réf,Créé le,Destinataire,Wilaya,Montant colis,Frais,Statut,Livré le,Payé le,Montant payé
+MAY-0001,24-11-2026 09:12,Client Test 10,Sétif,"3,500",550,livré,28-11-2026 15:40,04-12-2026 10:05,"2,950"
+MAY-0002,25-11-2026 11:30,Client Test 11,Alger,"4,800",550,livré,01-12-2026 13:15,,
+MAY-0003,05-12-2026 16:00,Client Test 12,Constantine,"6,500",550,livré,11-12-2026 12:00,,
+Total,,,,"14,800",,,,,
