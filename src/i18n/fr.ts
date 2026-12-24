@@ -53,6 +53,50 @@ const fr = {
     nextStepPlaceholder:
       'Colonnes associées, prêt pour l’association des statuts (T08).',
   },
+  statuses: {
+    title: 'Associer les statuts',
+    subtitle:
+      'Vérifie ou choisis ce que signifie chaque statut trouvé dans ton fichier.',
+    noneOption: '-- Choisir --',
+    parcelCount: (count: number) => `${count} coli${count > 1 ? 's' : 's'}`,
+    noStatusesFound: 'Aucun statut non vide détecté dans ce fichier.',
+    options: {
+      delivered: 'Livré',
+      returned: 'Retourné',
+      in_progress: 'En cours',
+      ignored: 'Ignorer',
+    },
+    backButton: 'Retour',
+    validateButton: 'Valider',
+    continueButton: 'Voir le résumé',
+    reimportButton: 'Ré-importer le fichier',
+    confirmationTitle: 'Import terminé',
+    confirmationSummary: (
+      parcelsCount: number,
+      ignoredCount: number,
+      issuesCount: number,
+    ) =>
+      `${parcelsCount} colis importés, ${ignoredCount} ligne${ignoredCount > 1 ? 's' : ''} ignorée${ignoredCount > 1 ? 's' : ''}, ${issuesCount} anomalie${issuesCount > 1 ? 's' : ''}`,
+    reimportNotice:
+      'Pour modifier l’association après validation, ré-importe le fichier : les données brutes ont été supprimées de la mémoire (C4).',
+    issuesTitle: 'Anomalies détectées',
+    issueLinePrefix: (rowNumber: number) => `Ligne ${rowNumber}`,
+    issueLabels: {
+      MISSING_TRACKING: 'N° de suivi manquant (ligne ignorée)',
+      DUPLICATE: 'Doublon : même n° de suivi déjà importé (ligne ignorée)',
+      UNPARSEABLE_VALUE: 'Valeur illisible',
+    },
+    fieldLabels: {
+      trackingId: 'N° de suivi',
+      status: 'Statut',
+      codAmount: 'Montant à encaisser',
+      deliveryFee: 'Frais de livraison',
+      deliveredAt: 'Date de livraison',
+      payoutDate: 'Date de reversement',
+      payoutAmount: 'Montant reversé',
+    },
+    summaryPlaceholder: 'Données prêtes pour le résumé (T10).',
+  },
 };
 
 export default fr;
