@@ -4,6 +4,7 @@ import type { AppAction } from './state';
 
 export interface AppContextValue {
   state: AppState;
+  isSimulatedToday: boolean;
   dispatch: Dispatch<AppAction>;
 }
 

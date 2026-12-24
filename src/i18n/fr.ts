@@ -97,6 +97,35 @@ const fr = {
     },
     summaryPlaceholder: 'Données prêtes pour le résumé (T10).',
   },
+  settings: {
+    title: 'Réglages de calcul',
+    toggleButton: 'Réglages',
+    simulatedDateBadge: (formattedDate: string) =>
+      `Date simulée : ${formattedDate}`,
+    normalDelayLabel: 'Délai normal de reversement (jours)',
+    normalDelayHelp:
+      'Nombre de jours après la livraison avant qu’un reversement soit considéré en retard (0 à 60).',
+    feesDeductedLabel: 'Frais de livraison déduits du reversement',
+    feesDeductedYes: 'Oui (montant attendu = COD − frais)',
+    feesDeductedNo: 'Non (montant attendu = COD complet)',
+    feesDeductedHelp:
+      'Indique si le livreur retient ses frais avant de te reverser l’argent.',
+    returnFeePctLabel: 'Frais de retour (% des frais de livraison)',
+    returnFeePctHelp:
+      'Pourcentage des frais de livraison facturé par le livreur en cas de retour (0 à 200).',
+    toleranceDaLabel: 'Tolérance d’écart (DA)',
+    toleranceDaHelp:
+      'Écart négatif toléré avant de marquer un reversement comme « reçu en moins » (≥ 0).',
+    resetButton: 'Valeurs par défaut',
+    errors: {
+      normalDelayRange:
+        'Le délai normal doit être un entier compris entre 0 et 60 jours.',
+      returnFeeRange:
+        'Les frais de retour doivent être compris entre 0 et 200 %.',
+      toleranceRange:
+        'La tolérance d’écart doit être supérieure ou égale à 0 DA.',
+    },
+  },
 };
 
 export default fr;
