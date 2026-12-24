@@ -16,9 +16,13 @@ import styles from './SummaryScreen.module.css';
 
 interface SummaryScreenProps {
   onImportClick: () => void;
+  onReportClick?: () => void;
 }
 
-export function SummaryScreen({ onImportClick }: SummaryScreenProps) {
+export function SummaryScreen({
+  onImportClick,
+  onReportClick,
+}: SummaryScreenProps) {
   const { state } = useAppState();
 
   const { parcels, duplicateIssues, duplicateCount } = useMemo(
@@ -65,13 +69,24 @@ export function SummaryScreen({ onImportClick }: SummaryScreenProps) {
         <h2 id="summary-title" className={styles.title}>
           {fr.summary.title}
         </h2>
-        <button
-          type="button"
-          className={styles.secondaryButton}
-          onClick={onImportClick}
-        >
-          {fr.summary.importAnotherButton}
-        </button>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          {onReportClick && (
+            <button
+              type="button"
+              className={styles.primaryButton}
+              onClick={onReportClick}
+            >
+              {fr.report.openButton}
+            </button>
+          )}
+          <button
+            type="button"
+            className={styles.secondaryButton}
+            onClick={onImportClick}
+          >
+            {fr.summary.importAnotherButton}
+          </button>
+        </div>
       </div>
 
       <DatasetList />

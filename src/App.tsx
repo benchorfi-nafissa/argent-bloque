@@ -4,6 +4,7 @@ import { formatDateFr } from './app/today';
 import { useAppState } from './app/useAppState';
 import { ColumnMappingScreen } from './features/columns/ColumnMappingScreen';
 import { ImportScreen } from './features/import/ImportScreen';
+import { ReportScreen } from './features/report/ReportScreen';
 import { SettingsPanel } from './features/settings/SettingsPanel';
 import { StatusMappingScreen } from './features/statuses/StatusMappingScreen';
 import { SummaryScreen } from './features/summary/SummaryScreen';
@@ -13,7 +14,7 @@ import { PrivacyBanner } from './ui/PrivacyBanner';
 function AppContent() {
   const { state, isSimulatedToday, dispatch } = useAppState();
   const [step, setStep] = useState<
-    'import' | 'columns' | 'statuses' | 'summary'
+    'import' | 'columns' | 'statuses' | 'summary' | 'report'
   >('import');
   const [showSettings, setShowSettings] = useState(false);
   const activeDataset = state.datasets[state.datasets.length - 1];
@@ -24,6 +25,7 @@ function AppContent() {
       <PrivacyBanner />
       <main>
         <header
+          className="no-print"
           style={{
             padding: '12px 16px 0',
             display: 'flex',
@@ -92,7 +94,7 @@ function AppContent() {
         </header>
 
         {showSettings && (
-          <div style={{ padding: '0 16px' }}>
+          <div className="no-print" style={{ padding: '0 16px' }}>
             <SettingsPanel />
           </div>
         )}
@@ -125,7 +127,14 @@ function AppContent() {
         )}
 
         {step === 'summary' && (
-          <SummaryScreen onImportClick={() => setStep('import')} />
+          <SummaryScreen
+            onImportClick={() => setStep('import')}
+            onReportClick={() => setStep('report')}
+          />
+        )}
+
+        {step === 'report' && (
+          <ReportScreen onBack={() => setStep('summary')} />
         )}
       </main>
     </>
