@@ -23,6 +23,7 @@ import { RawPreviewTable } from './RawPreviewTable';
 
 interface ImportScreenProps {
   onContinue?: () => void;
+  onTryDemo?: () => void;
 }
 
 interface LoadedSource {
@@ -33,7 +34,7 @@ interface LoadedSource {
   totalNonEmptyRows: number;
 }
 
-export function ImportScreen({ onContinue }: ImportScreenProps) {
+export function ImportScreen({ onContinue, onTryDemo }: ImportScreenProps) {
   const { dispatch } = useAppState();
   const [selectedCourier, setSelectedCourier] = useState<CourierOption | ''>(
     '',
@@ -147,9 +148,20 @@ export function ImportScreen({ onContinue }: ImportScreenProps) {
   return (
     <section className={styles.container} aria-labelledby="import-title">
       <header className={styles.header}>
-        <h2 id="import-title" className={styles.title}>
-          {fr.import.title}
-        </h2>
+        <div className={styles.headerTop}>
+          <h2 id="import-title" className={styles.title}>
+            {fr.import.title}
+          </h2>
+          {onTryDemo && (
+            <button
+              type="button"
+              className={styles.demoButton}
+              onClick={onTryDemo}
+            >
+              {fr.demo.tryButton}
+            </button>
+          )}
+        </div>
         <p className={styles.subtitle}>{fr.import.subtitle}</p>
       </header>
 

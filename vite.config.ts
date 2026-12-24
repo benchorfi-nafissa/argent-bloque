@@ -20,6 +20,7 @@ function injectBuildCspPlugin(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: './',
   plugins: [react(), injectBuildCspPlugin()],
   test: {
     environment: 'jsdom',

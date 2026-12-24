@@ -2,7 +2,7 @@
 
 > Combien d’argent vos livreurs vous doivent-ils encore ? Réponse en moins de 2 minutes, dans le navigateur, sans compte et sans envoyer le moindre fichier.
 
-**Statut :** 🚧 v0 en cours de développement · **Démo :** bientôt en ligne (ticket T15) · [Avancement](#avancement)
+**Statut :** 🚧 v0 en cours de développement · **Démo en ligne :** [benchorfi-nafissa.github.io/argent-bloque](https://benchorfi-nafissa.github.io/argent-bloque/) · [Avancement](#avancement)
 
 **Argent bloqué** est une application web pour les vendeurs en ligne payés à la livraison (COD, *cash on delivery*). Elle lit les exports de leurs sociétés de livraison **dans le navigateur** et affiche l’argent encore bloqué chez les livreurs, les reversements en retard ou incomplets, et le coût des retours. **Rien n’est envoyé, rien n’est conservé.**
 
@@ -33,6 +33,15 @@ Périmètre complet, règles de calcul (R1 à R10) et ce qui est hors v0 : voir 
 - **Les colonnes personnelles** (nom, téléphone, adresse) ne sont jamais proposées à l’association, ni affichées dans le résumé ou le rapport.
 
 Ces garanties se vérifient par des règles ESLint, une politique de sécurité du navigateur et des tests automatiques (ticket T13).
+
+### Comment vérifier la confidentialité vous-même
+
+1. Ouvrez les outils de développement du navigateur → onglet **Réseau**, videz la liste, puis importez un fichier (ou cliquez sur **Essayer avec des données fictives**) : aucune requête réseau n’est émise.
+2. Activez le **mode avion** (ou coupez le Wi-Fi) après le chargement initial de la page : l’import, le résumé et le rapport fonctionnent intégralement.
+
+## Déploiement
+
+Hébergé gratuitement sur **GitHub Pages** : zéro secret externe à gérer et déploiement automatique depuis `main` via GitHub Actions (uniquement si `lint`, `typecheck`, `test` et `build` réussissent). La politique CSP est injectée dans `index.html` au build (et dans `public/_headers` pour les hébergeurs compatibles).
 
 ## Démarrer
 

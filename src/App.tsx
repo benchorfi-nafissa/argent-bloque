@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AppProvider } from './app/AppContext';
 import { formatDateFr } from './app/today';
 import { useAppState } from './app/useAppState';
+import { DEMO_TODAY, loadDemoDatasets } from './demo/loadDemoDatasets';
 import { ColumnMappingScreen } from './features/columns/ColumnMappingScreen';
 import { ImportScreen } from './features/import/ImportScreen';
 import { PrivacyScreen } from './features/privacy/PrivacyScreen';
@@ -24,6 +25,8 @@ function AppContent() {
 
   const activeDataset = state.datasets[state.datasets.length - 1];
   const hasReadyDatasets = state.datasets.some((ds) => ds.stage === 'ready');
+  const isDemoMode = state.datasets.some((ds) => ds.id.startsWith('demo-'));
+  const showSimulatedBadge = isSimulatedToday || isDemoMode;
   const canAccessColumns = activeDataset?.raw !== undefined;
   const canAccessStatuses =
     activeDataset?.raw !== undefined &&
@@ -67,8 +70,30 @@ function AppContent() {
           <h1 style={{ fontSize: '1.75rem', margin: '8px 0' }}>
             {fr.appTitle}
           </h1>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            {isSimulatedToday && (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              flexWrap: 'wrap',
+            }}
+          >
+            {isDemoMode && (
+              <span
+                style={{
+                  fontSize: '0.8rem',
+                  padding: '4px 10px',
+                  borderRadius: '999px',
+                  background: 'rgba(217, 119, 6, 0.14)',
+                  border: '1px solid #d97706',
+                  color: '#b45309',
+                  fontWeight: 600,
+                }}
+              >
+                {fr.demo.banner}
+              </span>
+            )}
+            {showSimulatedBadge && (
               <span
                 style={{
                   fontSize: '0.8rem',
@@ -134,7 +159,19 @@ function AppContent() {
             ) : (
               <>
                 {step === 'import' && (
-                  <ImportScreen onContinue={() => navigateTo('columns')} />
+                  <ImportScreen
+                    onContinue={() => navigateTo('columns')}
+                    onTryDemo={() => {
+                      dispatch({
+                        type: 'LOAD_DEMO',
+                        payload: {
+                          datasets: loadDemoDatasets(),
+                          today: DEMO_TODAY,
+                        },
+                      });
+                      navigateTo('summary');
+                    }}
+                  />
                 )}
 
                 {step === 'columns' && activeDataset && (
