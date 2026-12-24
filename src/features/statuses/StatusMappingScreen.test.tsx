@@ -191,8 +191,11 @@ describe('T08 — StatusMappingScreen', () => {
         screen.getByRole('button', { name: fr.statuses.continueButton }),
       );
       expect(
+        screen.getByRole('heading', { name: fr.summary.title }),
+      ).toBeTruthy();
+      expect(
         screen.getByText(
-          new RegExp(`${courier} — ${expected.parcels.length} colis prêts`),
+          `${fr.summary.parcelsTable.title} (${expected.parcels.length})`,
         ),
       ).toBeTruthy();
     },
