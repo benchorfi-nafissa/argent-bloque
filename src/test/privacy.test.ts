@@ -13,9 +13,17 @@ const ALLOWED_DIST_URL_PREFIXES = [
   'http://www.w3.org/1998/Math/MathML',
   'http://www.w3.org/1999/xlink',
   'http://www.w3.org/XML/1998/namespace',
+  // React/TC39/MDN/WebKit documentation embedded in framework messages.
+  // These strings are not requests: CSP connect-src is 'none'.
+  'https://github.com/facebook/react/issues',
   'https://react.dev/errors',
   'https://react.dev/link/',
+  'https://react.dev/warnings/',
   'https://fb.me/react-',
+  'https://reactjs.org/link/react-polyfills',
+  'https://github.com/tc39/proposal-import-attributes',
+  'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template',
+  'https://bugs.webkit.org/show_bug.cgi',
 ];
 
 function collectFiles(dir: string, extensions: string[]): string[] {
