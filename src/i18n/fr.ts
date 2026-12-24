@@ -239,6 +239,28 @@ const fr = {
     printFooter:
       'Rapport généré dans le navigateur. Aucune donnée n’a été envoyée.',
   },
+  privacy: {
+    bannerLink: 'Confidentialité',
+    title: 'Confidentialité et vérification',
+    backButton: 'Retour',
+    readTitle: 'Ce qui est lu',
+    readItems: [
+      'Tes fichiers CSV ou tableaux collés sont lus uniquement dans ton navigateur.',
+      'Seules les colonnes que tu associes (n° de suivi, statut, montants, dates) sont conservées en mémoire.',
+      'Les colonnes personnelles (nom, téléphone, adresse, wilaya) ne sont ni associées, ni affichées dans le résumé ou le rapport.',
+    ],
+    notKeptTitle: 'Ce qui n’est pas conservé',
+    notKeptItems: [
+      'Aucun fichier ni colis n’est envoyé sur un serveur.',
+      'Aucune donnée de colis n’est enregistrée dans localStorage ou sessionStorage : fermer l’onglet efface tout.',
+      'Seuls tes réglages de calcul sont enregistrés localement dans ton navigateur.',
+    ],
+    verifyTitle: 'Comment vérifier toi-même',
+    verifyItems: [
+      'Ouvre les outils de développement de ton navigateur → onglet Réseau, vide la liste, puis importe un fichier : aucune requête n’apparaît.',
+      'Active le mode avion (ou coupe le Wi-Fi) après le chargement de la page : l’import, le résumé et le rapport fonctionnent normalement.',
+    ],
+  },
 };
 
 export default fr;
