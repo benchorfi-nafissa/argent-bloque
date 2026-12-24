@@ -2,12 +2,11 @@ import { useState } from 'react';
 import { AppProvider } from './app/AppContext';
 import { formatDateFr } from './app/today';
 import { useAppState } from './app/useAppState';
-import { deriveParcel } from './domain/compute/deriveParcel';
-import { summarize } from './domain/compute/summarize';
 import { ColumnMappingScreen } from './features/columns/ColumnMappingScreen';
 import { ImportScreen } from './features/import/ImportScreen';
 import { SettingsPanel } from './features/settings/SettingsPanel';
 import { StatusMappingScreen } from './features/statuses/StatusMappingScreen';
+import { SummaryScreen } from './features/summary/SummaryScreen';
 import fr from './i18n/fr';
 import { PrivacyBanner } from './ui/PrivacyBanner';
 
@@ -18,17 +17,7 @@ function AppContent() {
   >('import');
   const [showSettings, setShowSettings] = useState(false);
   const activeDataset = state.datasets[state.datasets.length - 1];
-
-  const readyParcels = state.datasets.flatMap((ds) =>
-    ds.stage === 'ready' ? (ds.parcels ?? []) : [],
-  );
-  const readyIssues = state.datasets.flatMap((ds) =>
-    ds.stage === 'ready' ? (ds.issues ?? []) : [],
-  );
-  const derivedParcels = readyParcels.map((parcel) =>
-    deriveParcel(parcel, state.settings, state.today),
-  );
-  const summary = summarize(derivedParcels, readyIssues);
+  const hasReadyDatasets = state.datasets.some((ds) => ds.stage === 'ready');
 
   return (
     <>
@@ -62,6 +51,25 @@ function AppContent() {
               >
                 {fr.settings.simulatedDateBadge(formatDateFr(state.today))}
               </span>
+            )}
+            {hasReadyDatasets && step !== 'summary' && (
+              <button
+                type="button"
+                onClick={() => setStep('summary')}
+                style={{
+                  padding: '6px 12px',
+                  borderRadius: '8px',
+                  border: 'none',
+                  background: 'var(--accent)',
+                  color: '#fff',
+                  font: 'inherit',
+                  fontSize: '0.85rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                {fr.summary.viewSummaryButton}
+              </button>
             )}
             <button
               type="button"
@@ -116,14 +124,8 @@ function AppContent() {
           />
         )}
 
-        {step === 'summary' && activeDataset && (
-          <section style={{ padding: '20px 16px' }}>
-            <p>{fr.statuses.summaryPlaceholder}</p>
-            <p>
-              {activeDataset.courier} — {activeDataset.parcels?.length ?? 0}{' '}
-              colis prêts · {summary.global.lateCount} en retard
-            </p>
-          </section>
+        {step === 'summary' && (
+          <SummaryScreen onImportClick={() => setStep('import')} />
         )}
       </main>
     </>

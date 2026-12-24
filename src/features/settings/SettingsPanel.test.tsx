@@ -124,7 +124,12 @@ describe('T09 — SettingsPanel', () => {
     );
 
     // Avec délai 7 jours le 2026-12-15, YAL-0004 (2026-12-03) et YAL-0005 (2026-12-07) -> 2 en retard
-    expect(screen.getByText(/2 en retard/)).toBeTruthy();
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: fr.summary.parcelsTable.filters.late,
+      }),
+    );
+    expect(screen.getByText('Détail des colis (2)')).toBeTruthy();
 
     // Seule la clé des réglages existe dans localStorage
     expect(Object.keys(window.localStorage)).toEqual([SETTINGS_STORAGE_KEY]);
@@ -136,6 +141,6 @@ describe('T09 — SettingsPanel', () => {
     fireEvent.change(screen.getByLabelText(fr.settings.normalDelayLabel), {
       target: { value: '14' },
     });
-    expect(screen.getByText(/0 en retard/)).toBeTruthy();
+    expect(screen.getByText('Détail des colis (0)')).toBeTruthy();
   });
 });
