@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AppProvider } from './app/AppContext';
 import { formatDateFr } from './app/today';
 import { useAppState } from './app/useAppState';
@@ -10,21 +10,48 @@ import { SettingsPanel } from './features/settings/SettingsPanel';
 import { StatusMappingScreen } from './features/statuses/StatusMappingScreen';
 import { SummaryScreen } from './features/summary/SummaryScreen';
 import fr from './i18n/fr';
+import { ErrorBoundary } from './ui/ErrorBoundary';
 import { PrivacyBanner } from './ui/PrivacyBanner';
-
-type AppStep = 'import' | 'columns' | 'statuses' | 'summary' | 'report';
+import { Stepper, type StepId } from './ui/Stepper';
 
 function AppContent() {
   const { state, isSimulatedToday, dispatch } = useAppState();
-  const [step, setStep] = useState<AppStep>('import');
+  const [step, setStep] = useState<StepId>('import');
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const mainContentRef = useRef<HTMLDivElement>(null);
+  const hasNavigatedRef = useRef(false);
+
   const activeDataset = state.datasets[state.datasets.length - 1];
   const hasReadyDatasets = state.datasets.some((ds) => ds.stage === 'ready');
+  const canAccessColumns = activeDataset?.raw !== undefined;
+  const canAccessStatuses =
+    activeDataset?.raw !== undefined &&
+    activeDataset?.columnMapping !== undefined;
+
+  function navigateTo(nextStep: StepId) {
+    hasNavigatedRef.current = true;
+    setShowPrivacy(false);
+    setStep(nextStep);
+  }
+
+  useEffect(() => {
+    if (!hasNavigatedRef.current) return;
+    const heading = mainContentRef.current?.querySelector('h2');
+    if (heading instanceof HTMLElement) {
+      heading.setAttribute('tabindex', '-1');
+      heading.focus();
+    }
+  }, [step, showPrivacy]);
 
   return (
     <>
-      <PrivacyBanner onOpenPrivacy={() => setShowPrivacy(true)} />
+      <PrivacyBanner
+        onOpenPrivacy={() => {
+          hasNavigatedRef.current = true;
+          setShowPrivacy(true);
+        }}
+      />
       <main>
         <header
           className="no-print"
@@ -56,32 +83,11 @@ function AppContent() {
                 {fr.settings.simulatedDateBadge(formatDateFr(state.today))}
               </span>
             )}
-            {hasReadyDatasets && (step !== 'summary' || showPrivacy) && (
-              <button
-                type="button"
-                onClick={() => {
-                  setShowPrivacy(false);
-                  setStep('summary');
-                }}
-                style={{
-                  padding: '6px 12px',
-                  borderRadius: '8px',
-                  border: 'none',
-                  background: 'var(--accent)',
-                  color: '#fff',
-                  font: 'inherit',
-                  fontSize: '0.85rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                }}
-              >
-                {fr.summary.viewSummaryButton}
-              </button>
-            )}
             <button
               type="button"
               onClick={() => setShowSettings((prev) => !prev)}
               style={{
+                minHeight: '44px',
                 padding: '6px 12px',
                 borderRadius: '8px',
                 border: '1px solid var(--border)',
@@ -98,55 +104,76 @@ function AppContent() {
           </div>
         </header>
 
+        {!showPrivacy && (
+          <Stepper
+            currentStep={step}
+            canAccessColumns={canAccessColumns}
+            canAccessStatuses={canAccessStatuses}
+            canAccessSummary={hasReadyDatasets}
+            onSelectStep={navigateTo}
+          />
+        )}
+
         {showSettings && !showPrivacy && (
           <div className="no-print" style={{ padding: '0 16px' }}>
             <SettingsPanel />
           </div>
         )}
 
-        {showPrivacy ? (
-          <PrivacyScreen onBack={() => setShowPrivacy(false)} />
-        ) : (
-          <>
-            {step === 'import' && (
-              <ImportScreen onContinue={() => setStep('columns')} />
-            )}
+        <div ref={mainContentRef}>
+          <ErrorBoundary
+            onReset={() => {
+              dispatch({ type: 'RESET_ALL' });
+              setShowPrivacy(false);
+              setShowSettings(false);
+              setStep('import');
+            }}
+          >
+            {showPrivacy ? (
+              <PrivacyScreen onBack={() => setShowPrivacy(false)} />
+            ) : (
+              <>
+                {step === 'import' && (
+                  <ImportScreen onContinue={() => navigateTo('columns')} />
+                )}
 
-            {step === 'columns' && activeDataset && (
-              <ColumnMappingScreen
-                dataset={activeDataset}
-                onBack={() => setStep('import')}
-                onContinue={() => setStep('statuses')}
-              />
-            )}
+                {step === 'columns' && activeDataset && (
+                  <ColumnMappingScreen
+                    dataset={activeDataset}
+                    onBack={() => navigateTo('import')}
+                    onContinue={() => navigateTo('statuses')}
+                  />
+                )}
 
-            {step === 'statuses' && activeDataset && (
-              <StatusMappingScreen
-                dataset={activeDataset}
-                onBack={() => setStep('columns')}
-                onContinue={() => setStep('summary')}
-                onReimport={() => {
-                  dispatch({
-                    type: 'REMOVE_DATASET',
-                    payload: { id: activeDataset.id },
-                  });
-                  setStep('import');
-                }}
-              />
-            )}
+                {step === 'statuses' && activeDataset && (
+                  <StatusMappingScreen
+                    dataset={activeDataset}
+                    onBack={() => navigateTo('columns')}
+                    onContinue={() => navigateTo('summary')}
+                    onReimport={() => {
+                      dispatch({
+                        type: 'REMOVE_DATASET',
+                        payload: { id: activeDataset.id },
+                      });
+                      navigateTo('import');
+                    }}
+                  />
+                )}
 
-            {step === 'summary' && (
-              <SummaryScreen
-                onImportClick={() => setStep('import')}
-                onReportClick={() => setStep('report')}
-              />
-            )}
+                {step === 'summary' && (
+                  <SummaryScreen
+                    onImportClick={() => navigateTo('import')}
+                    onReportClick={() => navigateTo('report')}
+                  />
+                )}
 
-            {step === 'report' && (
-              <ReportScreen onBack={() => setStep('summary')} />
+                {step === 'report' && (
+                  <ReportScreen onBack={() => navigateTo('summary')} />
+                )}
+              </>
             )}
-          </>
-        )}
+          </ErrorBoundary>
+        </div>
       </main>
     </>
   );

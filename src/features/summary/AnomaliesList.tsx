@@ -63,8 +63,8 @@ export function AnomaliesList({ anomalies, rowIssues }: AnomaliesListProps) {
                       {matchingRows
                         .map((issue) =>
                           issue.field
-                            ? `Ligne ${issue.rowNumber} (${fr.statuses.fieldLabels[issue.field]})`
-                            : `Ligne ${issue.rowNumber}`,
+                            ? `${fr.statuses.issueLinePrefix(issue.rowNumber)} (${fr.statuses.fieldLabels[issue.field]})`
+                            : fr.statuses.issueLinePrefix(issue.rowNumber),
                         )
                         .join(', ')}
                     </p>

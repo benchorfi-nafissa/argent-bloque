@@ -111,7 +111,11 @@ export function ParcelsTable({ parcels }: ParcelsTableProps) {
       </h3>
 
       <div className={styles.controlsRow}>
-        <div className={styles.filterGroup} role="group" aria-label="Filtres">
+        <div
+          className={styles.filterGroup}
+          role="group"
+          aria-label={fr.summary.parcelsTable.filtersAriaLabel}
+        >
           {FILTERS.map((item) => (
             <button
               key={item.id}

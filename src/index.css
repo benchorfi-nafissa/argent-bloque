@@ -64,6 +64,15 @@
 
 body {
   margin: 0;
+  overflow-x: hidden;
+}
+
+@media (max-width: 600px) {
+  button,
+  input,
+  select {
+    min-height: 44px;
+  }
 }
 
 h1,
