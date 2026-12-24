@@ -218,6 +218,27 @@ const fr = {
       },
     },
   },
+  report: {
+    title: 'Rapport partageable',
+    openButton: 'Rapport / Imprimer',
+    backButton: 'Retour au résumé',
+    printButton: 'Imprimer / Enregistrer en PDF',
+    copyButton: 'Copier le texte',
+    copiedSuccess: 'Texte copié dans le presse-papiers !',
+    copyFallbackNotice:
+      'Copie automatique impossible : sélectionne et copie le texte ci-dessous.',
+    textPreviewLabel: 'Texte prêt à partager (WhatsApp, SMS)',
+    printTitle: 'Argent bloqué — Rapport',
+    dateLabel: 'Date :',
+    keyFigures: 'Chiffres clés',
+    settingsSummary: (delayDays: number, feesDeducted: boolean) =>
+      `Délai normal : ${delayDays} j · Frais déduits : ${feesDeducted ? 'oui' : 'non'}`,
+    followUpTitle: 'Colis à relancer',
+    noFollowUp: 'Aucun colis à relancer.',
+    moreRows: (count: number) => `+ ${count} autre${count > 1 ? 's' : ''}`,
+    printFooter:
+      'Rapport généré dans le navigateur. Aucune donnée n’a été envoyée.',
+  },
 };
 
 export default fr;
