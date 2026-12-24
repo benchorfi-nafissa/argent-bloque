@@ -1,6 +1,7 @@
 import { parseAmount } from '../../domain/parse/amount';
 import { parseDate } from '../../domain/parse/date';
 import type { ColumnMapping } from '../../domain/types';
+import fr from '../../i18n/fr';
 import type { MappingField } from '../../mapping';
 
 export type FieldValueKind = 'text' | 'amount' | 'date';
@@ -16,50 +17,50 @@ export interface ColumnFieldConfig {
 export const COLUMN_FIELDS: readonly ColumnFieldConfig[] = [
   {
     key: 'trackingId',
-    label: 'N° de suivi',
-    example: 'tracking, Réf, N° suivi',
+    label: fr.columns.fields.trackingId.label,
+    example: fr.columns.fields.trackingId.example,
     required: true,
     kind: 'text',
   },
   {
     key: 'status',
-    label: 'Statut',
-    example: 'statut, Status',
+    label: fr.columns.fields.status.label,
+    example: fr.columns.fields.status.example,
     required: true,
     kind: 'text',
   },
   {
     key: 'codAmount',
-    label: 'Montant à encaisser (COD)',
-    example: 'montant, COD, Montant colis',
+    label: fr.columns.fields.codAmount.label,
+    example: fr.columns.fields.codAmount.example,
     required: true,
     kind: 'amount',
   },
   {
     key: 'deliveryFee',
-    label: 'Frais de livraison',
-    example: 'frais, Delivery fee, frais_livraison',
+    label: fr.columns.fields.deliveryFee.label,
+    example: fr.columns.fields.deliveryFee.example,
     required: false,
     kind: 'amount',
   },
   {
     key: 'deliveredAt',
-    label: 'Date de livraison',
-    example: 'date_livraison, Livré le, Delivered on',
+    label: fr.columns.fields.deliveredAt.label,
+    example: fr.columns.fields.deliveredAt.example,
     required: false,
     kind: 'date',
   },
   {
     key: 'payoutDate',
-    label: 'Date de reversement',
-    example: 'Payé le, Paid on, date_paiement',
+    label: fr.columns.fields.payoutDate.label,
+    example: fr.columns.fields.payoutDate.example,
     required: false,
     kind: 'date',
   },
   {
     key: 'payoutAmount',
-    label: 'Montant reversé',
-    example: 'Montant payé, Paid amount, montant_verse',
+    label: fr.columns.fields.payoutAmount.label,
+    example: fr.columns.fields.payoutAmount.example,
     required: false,
     kind: 'amount',
   },

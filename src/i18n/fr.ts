@@ -18,6 +18,7 @@ const fr = {
     previewTitle: 'Aperçu des données',
     previewMeta: (totalRows: number, shownRows: number) =>
       `${totalRows} ligne${totalRows > 1 ? 's' : ''} au total (${shownRows} affichée${shownRows > 1 ? 's' : ''})`,
+    fallbackColumn: (index: number) => `Colonne ${index}`,
     headerRowLabel: "Ligne d'en-tête",
     continueButton: 'Continuer',
     nextStepPlaceholder: 'Fichier prêt pour l’association des colonnes (T06).',
@@ -52,6 +53,37 @@ const fr = {
     continueButton: 'Continuer',
     nextStepPlaceholder:
       'Colonnes associées, prêt pour l’association des statuts (T08).',
+    fallbackColumn: (index: number) => `Colonne ${index}`,
+    fields: {
+      trackingId: {
+        label: 'N° de suivi',
+        example: 'tracking, Réf, N° suivi',
+      },
+      status: {
+        label: 'Statut',
+        example: 'statut, Status',
+      },
+      codAmount: {
+        label: 'Montant à encaisser (COD)',
+        example: 'montant, COD, Montant colis',
+      },
+      deliveryFee: {
+        label: 'Frais de livraison',
+        example: 'frais, Delivery fee, frais_livraison',
+      },
+      deliveredAt: {
+        label: 'Date de livraison',
+        example: 'date_livraison, Livré le, Delivered on',
+      },
+      payoutDate: {
+        label: 'Date de reversement',
+        example: 'Payé le, Paid on, date_paiement',
+      },
+      payoutAmount: {
+        label: 'Montant reversé',
+        example: 'Montant payé, Paid amount, montant_verse',
+      },
+    },
   },
   statuses: {
     title: 'Associer les statuts',
@@ -168,6 +200,7 @@ const fr = {
     },
     parcelsTable: {
       title: 'Détail des colis',
+      filtersAriaLabel: 'Filtres',
       searchLabel: 'Rechercher par n° de suivi',
       searchPlaceholder: 'Ex. : YAL-0004...',
       filters: {
@@ -260,6 +293,22 @@ const fr = {
       'Ouvre les outils de développement de ton navigateur → onglet Réseau, vide la liste, puis importe un fichier : aucune requête n’apparaît.',
       'Active le mode avion (ou coupe le Wi-Fi) après le chargement de la page : l’import, le résumé et le rapport fonctionnent normalement.',
     ],
+  },
+  stepper: {
+    ariaLabel: 'Étapes du parcours',
+    steps: {
+      import: 'Fichiers',
+      columns: 'Colonnes',
+      statuses: 'Statuts',
+      summary: 'Résumé',
+      report: 'Rapport',
+    },
+  },
+  errorBoundary: {
+    title: 'Une erreur inattendue est survenue',
+    description:
+      'L’application a rencontré un problème technique. Clique sur « Recommencer » pour réinitialiser la session.',
+    restartButton: 'Recommencer',
   },
 };
 

@@ -60,7 +60,7 @@ export function RawPreviewTable({
             <tr>
               {table.headers.map((header, colIndex) => (
                 <th key={`${colIndex}-${header}`}>
-                  {header || `Colonne ${colIndex + 1}`}
+                  {header || fr.import.fallbackColumn(colIndex + 1)}
                 </th>
               ))}
             </tr>

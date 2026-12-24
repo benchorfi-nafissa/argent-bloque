@@ -54,7 +54,7 @@ export function FieldMappingRow({
         <option value="">{fr.columns.noneOption}</option>
         {headers.map((header, index) => (
           <option key={`${index}-${header}`} value={String(index)}>
-            {header || `Colonne ${index + 1}`}
+            {header || fr.columns.fallbackColumn(index + 1)}
           </option>
         ))}
       </select>
