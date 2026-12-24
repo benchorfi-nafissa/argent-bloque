@@ -7,6 +7,7 @@ import {
 } from '../../app/selectors';
 import { useAppState } from '../../app/useAppState';
 import fr from '../../i18n/fr';
+import { DatasetList } from '../import/DatasetList';
 import { AnomaliesList } from './AnomaliesList';
 import { CourierTable } from './CourierTable';
 import { KpiCards } from './KpiCards';
@@ -20,18 +21,25 @@ interface SummaryScreenProps {
 export function SummaryScreen({ onImportClick }: SummaryScreenProps) {
   const { state } = useAppState();
 
-  const parcels = useMemo(
+  const { parcels, duplicateIssues, duplicateCount } = useMemo(
     () => selectParcels(state.datasets),
     [state.datasets],
   );
-  const issues = useMemo(() => selectIssues(state.datasets), [state.datasets]);
+  const rawIssues = useMemo(
+    () => selectIssues(state.datasets),
+    [state.datasets],
+  );
+  const allIssues = useMemo(
+    () => [...rawIssues, ...duplicateIssues],
+    [rawIssues, duplicateIssues],
+  );
   const derived = useMemo(
     () => selectDerived(parcels, state.settings, state.today),
     [parcels, state.settings, state.today],
   );
   const summary = useMemo(
-    () => selectSummary(derived, issues),
-    [derived, issues],
+    () => selectSummary(derived, allIssues),
+    [derived, allIssues],
   );
 
   if (parcels.length === 0) {
@@ -66,10 +74,18 @@ export function SummaryScreen({ onImportClick }: SummaryScreenProps) {
         </button>
       </div>
 
+      <DatasetList />
+
+      {duplicateCount > 0 && (
+        <p role="status" className={styles.duplicateNotice}>
+          {fr.summary.duplicatesIgnored(duplicateCount)}
+        </p>
+      )}
+
       <KpiCards global={summary.global} />
       <CourierTable byCourier={summary.byCourier} />
       <ParcelsTable parcels={derived} />
-      <AnomaliesList anomalies={summary.anomalies} rowIssues={issues} />
+      <AnomaliesList anomalies={summary.anomalies} rowIssues={allIssues} />
     </section>
   );
 }

@@ -130,8 +130,21 @@ const fr = {
     title: 'Résumé',
     emptyTitle: 'Importe un fichier pour voir ton argent bloqué',
     emptyAction: 'Importer un fichier',
-    importAnotherButton: 'Importer un autre fichier',
+    importAnotherButton: 'Ajouter un fichier',
     viewSummaryButton: 'Résumé',
+    duplicatesIgnored: (count: number) =>
+      `${count} doublon${count > 1 ? 's' : ''} ignoré${count > 1 ? 's' : ''}`,
+    datasets: {
+      title: 'Fichiers chargés',
+      parcelCount: (count: number) => `${count} colis`,
+      anomalyCount: (count: number) =>
+        `${count} anomalie${count > 1 ? 's' : ''}`,
+      removeButton: 'Retirer',
+      resetAllButton: 'Tout effacer',
+      confirmResetPrompt: 'Effacer tous les fichiers et colis en mémoire ?',
+      confirmResetYes: 'Confirmer',
+      confirmResetCancel: 'Annuler',
+    },
     kpi: {
       blocked: 'Argent bloqué',
       late: 'Dont en retard',

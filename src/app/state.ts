@@ -116,7 +116,7 @@ export function appReducer(state: AppState, action: AppAction): AppState {
       };
     }
     case 'RESET_ALL': {
-      return createInitialAppState(state.today);
+      return createInitialAppState(state.today, state.settings);
     }
   }
 }

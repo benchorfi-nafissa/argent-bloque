@@ -9,21 +9,39 @@ import type {
   Summary,
 } from '../domain/types';
 
-export function selectParcels(datasets: readonly Dataset[]): Parcel[] {
+export interface MergedParcelsResult {
+  parcels: Parcel[];
+  duplicateIssues: RowIssue[];
+  duplicateCount: number;
+}
+
+export function selectParcels(
+  datasets: readonly Dataset[],
+): MergedParcelsResult {
   const seen = new Set<string>();
-  const result: Parcel[] = [];
+  const parcels: Parcel[] = [];
+  const duplicateIssues: RowIssue[] = [];
 
   for (const dataset of datasets) {
     if (dataset.stage !== 'ready' || !dataset.parcels) continue;
-    for (const parcel of dataset.parcels) {
+    for (let index = 0; index < dataset.parcels.length; index += 1) {
+      const parcel = dataset.parcels[index];
+      if (!parcel) continue;
       const key = `${parcel.courier}::${parcel.trackingId}`;
-      if (seen.has(key)) continue;
+      if (seen.has(key)) {
+        duplicateIssues.push({ code: 'DUPLICATE', rowNumber: index + 1 });
+        continue;
+      }
       seen.add(key);
-      result.push(parcel);
+      parcels.push(parcel);
     }
   }
 
-  return result;
+  return {
+    parcels,
+    duplicateIssues,
+    duplicateCount: duplicateIssues.length,
+  };
 }
 
 export function selectIssues(datasets: readonly Dataset[]): RowIssue[] {
