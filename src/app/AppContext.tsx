@@ -1,30 +1,34 @@
-import { useReducer, type ReactNode } from 'react';
-import { AppContext } from './useAppState';
+import { useEffect, useMemo, useReducer, type ReactNode } from 'react';
+import { loadSettings, saveSettings } from './settingsStorage';
 import { appReducer, createInitialAppState } from './state';
-
-function getTodayIso(): string {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
+import { resolveToday } from './today';
+import { AppContext } from './useAppState';
 
 export function AppProvider({
   children,
-  today = getTodayIso(),
+  today,
 }: {
   children: ReactNode;
   today?: string;
 }) {
-  const [state, dispatch] = useReducer(
-    appReducer,
-    today,
-    createInitialAppState,
+  const resolved = useMemo(
+    () =>
+      today !== undefined ? { today, isSimulated: false } : resolveToday(),
+    [today],
   );
 
+  const [state, dispatch] = useReducer(appReducer, resolved.today, (date) =>
+    createInitialAppState(date, loadSettings()),
+  );
+
+  useEffect(() => {
+    saveSettings(state.settings);
+  }, [state.settings]);
+
   return (
-    <AppContext.Provider value={{ state, dispatch }}>
+    <AppContext.Provider
+      value={{ state, isSimulatedToday: resolved.isSimulated, dispatch }}
+    >
       {children}
     </AppContext.Provider>
   );

@@ -7,13 +7,9 @@ import type {
   RowIssue,
   Settings,
 } from '../domain/types';
+import { DEFAULT_SETTINGS } from './settingsStorage';
 
-export const DEFAULT_SETTINGS: Settings = {
-  normalDelayDays: 7,
-  feesDeducted: true,
-  returnFeePct: 100,
-  toleranceDa: 0,
-};
+export { DEFAULT_SETTINGS };
 
 export type AppAction =
   | {
@@ -45,9 +41,12 @@ export type AppAction =
   | { type: 'SET_SETTINGS'; payload: Partial<Settings> }
   | { type: 'RESET_ALL' };
 
-export function createInitialAppState(today: string): AppState {
+export function createInitialAppState(
+  today: string,
+  initialSettings: Settings = DEFAULT_SETTINGS,
+): AppState {
   return {
-    settings: { ...DEFAULT_SETTINGS },
+    settings: { ...initialSettings },
     today,
     datasets: [],
   };
